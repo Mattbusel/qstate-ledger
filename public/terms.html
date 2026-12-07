@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qstate swap in Ledger Wallet: terms and support</title>
+<style>body{max-width:720px;margin:0 auto;padding:24px 18px;font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;color:#1c1d1f}h1{font-size:22px}h2{font-size:17px;margin-top:26px}li{margin:6px 0}code{background:#f1f1f3;padding:1px 4px;border-radius:4px}</style>
+</head>
+<body>
+<h1>qstate swap in Ledger Wallet</h1>
+<p>Operated by Tensorust LLC (United States). Support: <a href="mailto:mattbusel@tensorust.com">mattbusel@tensorust.com</a>. Include your Swap ID.</p>
+
+<h2>How a swap works</h2>
+<ul>
+<li>You choose what to send and which of your Ledger accounts receives. qstate swap creates a single-use deposit address through Relay (relay.link) and you send the amount to it from your Ledger, approving the transfer on your signer.</li>
+<li>Relay's solver converts the deposit at the rate when it arrives and delivers to the account you chose. If the deposit cannot be filled it is refunded to the account you sent from, less network fees.</li>
+<li>The rate floats: the amount shown is an estimate until the deposit fills. Maximum slippage is 3%.</li>
+</ul>
+
+<h2>Fee</h2>
+<ul>
+<li>Tensorust LLC charges 0.85% of each swap, collected through Relay's app-fee parameter. It is already included in the amount quoted to you and is shown before you sign. Network and solver costs are shown separately.</li>
+</ul>
+
+<h2>Terms for swap users</h2>
+<ul>
+<li>Swaps are executed by a third-party protocol (Relay). They are irreversible and subject to network fees, slippage, bridging and cross-chain transfer risk and other on-chain risks. You assume all risks of wallet security, blockchain technology and digital-asset transactions.</li>
+<li>Neither Tensorust nor Relay guarantees pricing, execution or uptime. Quotes are estimates until your transaction settles.</li>
+<li>You release Relay, its affiliates and their officers, directors, employees, contractors and agents from all liability arising from your use of this service; they give no warranties (express, implied or statutory); you have no direct contractual relationship with, or rights against, them; and Tensorust makes no representation, warranty or commitment on their behalf.</li>
+<li>Ledger provides the wallet and signer. Ledger does not operate, custody or guarantee qstate swap.</li>
+<li>You may not use this service if you are a sanctioned person, or are located, organised, incorporated or ordinarily resident in a comprehensively sanctioned jurisdiction, or act for the benefit of one. Payout and refund addresses are screened against the U.S. OFAC SDN list and blocked addresses are refused. Transactions must come from your own unmasked wallet address, not a mixer, tumbler or intermediary wallet.</li>
+<li>Tensorust does not hold your funds at any point. Tensorust may add terms that its providers reasonably require.</li>
+</ul>
+
+<h2>Swap status</h2>
+<p>Ledger Wallet shows the status of each swap in its history. A filled swap also gets a post-quantum notary receipt from <a href="https://qstate.tensorust.com">qstate.tensorust.com</a>.</p>
+</body>
+</html>

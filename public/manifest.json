@@ -1,0 +1,73 @@
+{
+  "$schema": "https://live-app-catalog.ledger.com/schema.json",
+  "id": "qstate-swap",
+  "author": "Tensorust LLC",
+  "name": "qstate swap",
+  "url": "https://ledger.tensorust.com/",
+  "homepageUrl": "https://qstate.tensorust.com/#swap",
+  "supportUrl": "https://ledger.tensorust.com/terms.html",
+  "icon": "https://ledger.tensorust.com/icon.png",
+  "platforms": [
+    "desktop",
+    "ios",
+    "android"
+  ],
+  "apiVersion": "^2.0.0",
+  "manifestVersion": "2",
+  "branch": "stable",
+  "categories": [
+    "swap",
+    "bridge",
+    "defi"
+  ],
+  "currencies": [
+    "bitcoin",
+    "ethereum",
+    "ethereum/erc20/usd__coin",
+    "ethereum/erc20/usd_tether__erc20_",
+    "ethereum/erc20/dai_stablecoin_v2_0",
+    "ethereum/erc20/wrapped_bitcoin",
+    "base",
+    "base/erc20/usd_coin",
+    "arbitrum",
+    "arbitrum/erc20/usd_coin",
+    "arbitrum/erc20/tether_usd",
+    "optimism",
+    "optimism/erc20/usd_coin",
+    "polygon",
+    "polygon/erc20/usd_coin",
+    "polygon/erc20/(pos)_tether_usd",
+    "bsc",
+    "bsc/bep20/binance-peg_usd_coin",
+    "bsc/bep20/binance-peg_bsc-usd",
+    "avalanche_c_chain",
+    "linea",
+    "solana",
+    "solana/spl/epjfwdd5aufqssqem2qn1xzybapc8g4weggkzwytdt1v",
+    "solana/spl/es9vmfrzacermjfrf4h2fyd4kconky11mcce8benwnyb"
+  ],
+  "content": {
+    "cta": {
+      "en": "Swap"
+    },
+    "subtitle": {
+      "en": "Cross-chain swaps, signed on your Ledger"
+    },
+    "shortDescription": {
+      "en": "Swap BTC, ETH, SOL and stablecoins across chains with a plain transfer you approve on your Ledger."
+    },
+    "description": {
+      "en": "qstate swap converts between your Ledger accounts across Bitcoin, Ethereum, Base, Arbitrum, Optimism, Polygon, BNB Chain, Avalanche, Linea and Solana. You send to a single-use Relay deposit address with a plain transfer you approve on your signer: no contract approvals, nothing to blind-sign. Relay's solver delivers to the account you pick and refunds a deposit that cannot fill. Tensorust LLC charges 0.85% per swap, included in the quote. Payout and refund addresses are screened against the OFAC SDN list."
+    }
+  },
+  "permissions": [
+    "account.list",
+    "currency.list",
+    "transaction.signAndBroadcast",
+    "wallet.info"
+  ],
+  "domains": [
+    "https://"
+  ],
+  "visibility": "complete"
+}

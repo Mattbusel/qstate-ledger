@@ -1,0 +1,77 @@
+name: Speculos (Ledger Exchange app)
+
+# Builds Ledger's Exchange app (with Ledger's test CAL key) and Ethereum app from their public repositories, then runs
+# speculos/test_swap_ng.py: our real /swap/float handler's payload and signature go through the Exchange app on an
+# emulated Nano S+, and the Ethereum app signs the payin transfer to the deposit address.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+  pull-requests: write
+  packages: read
+
+jobs:
+  build_exchange:
+    uses: LedgerHQ/ledger-app-workflows/.github/workflows/reusable_build.yml@v1
+    with:
+      app_repository: LedgerHQ/app-exchange
+      app_branch_name: master
+      use_case: use_test_keys
+      run_for_devices: '["nanosp"]'
+      upload_app_binaries_artifact: exchange_binaries
+
+  build_ethereum:
+    uses: LedgerHQ/ledger-app-workflows/.github/workflows/reusable_build.yml@v1
+    with:
+      app_repository: LedgerHQ/app-ethereum
+      app_branch_name: master
+      use_case: use_test_keys
+      run_for_devices: '["nanosp"]'
+      upload_app_binaries_artifact: ethereum_binaries
+
+  swap_on_device:
+    needs: [build_exchange, build_ethereum]
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/ledgerhq/ledger-app-builder/ledger-app-dev-tools:latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --omit=optional
+      - uses: actions/download-artifact@v4
+        with:
+          name: exchange_binaries
+          path: bin/exchange
+      - uses: actions/download-artifact@v4
+        with:
+          name: ethereum_binaries
+          path: bin/ethereum
+      - name: Locate the ELF files
+        run: |
+          find bin -name "*.elf" | sort
+          echo "EXCHANGE_ELF=$(find bin/exchange -path '*nanos2*' -name 'app.elf' | head -1)" >> "$GITHUB_ENV"
+          echo "ETHEREUM_ELF=$(find bin/ethereum -path '*nanos2*' -name 'app.elf' | head -1)" >> "$GITHUB_ENV"
+      - name: Install the Python clients
+        run: |
+          git clone --depth 1 https://github.com/LedgerHQ/app-exchange.git /tmp/app-exchange
+          SETUPTOOLS_SCM_PRETEND_VERSION=0.0.0 pip install --break-system-packages /tmp/app-exchange/client
+          pip install --break-system-packages -r speculos/requirements.txt
+      - name: Run the swap through the Exchange app
+        env:
+          DEVICE: nanosp
+          SNAPSHOTS_DIR: ${{ github.workspace }}/speculos/snapshots
+        run: python -m pytest speculos/test_swap_ng.py -v -s
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: device-review-screens
+          path: speculos/snapshots
+          if-no-files-found: ignore

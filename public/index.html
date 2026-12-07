@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qstate swap for Ledger Wallet</title>
+<link rel="icon" href="/icon.svg">
+<style>
+  :root { --bg:#131214; --card:#1c1d1f; --line:#2d2e31; --text:#f2f2f2; --muted:#9a9a9e; --accent:#bbb0ff; --ok:#66be54; --warn:#ffbd42; }
+  :root[data-theme="light"] { --bg:#f7f7f7; --card:#ffffff; --line:#e3e3e6; --text:#131214; --muted:#6c6c70; --accent:#6b5cff; --ok:#2f8f1f; --warn:#b26a00; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.45 Inter, system-ui, -apple-system, Segoe UI, sans-serif; }
+  main { max-width:520px; margin:0 auto; padding:24px 18px 40px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 20px; font-size:13px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:12px; }
+  label { display:block; color:var(--muted); font-size:12px; margin:0 0 6px; text-transform:uppercase; letter-spacing:.04em; }
+  select, input { width:100%; background:transparent; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:11px 12px; font-size:15px; }
+  select option { background:var(--card); color:var(--text); }
+  .row { margin-bottom:12px; }
+  .flip { display:block; margin:-4px auto 8px; background:none; border:1px solid var(--line); color:var(--text); border-radius:50%; width:34px; height:34px; cursor:pointer; }
+  dl { display:grid; grid-template-columns:auto 1fr; gap:6px 14px; margin:0; font-size:14px; }
+  dt { color:var(--muted); } dd { margin:0; text-align:right; }
+  button.go { width:100%; padding:13px; border:0; border-radius:999px; background:var(--accent); color:#131214; font-weight:600; font-size:15px; cursor:pointer; }
+  button.go:disabled { opacity:.45; cursor:default; }
+  .status { min-height:22px; margin:12px 2px 0; font-size:14px; color:var(--muted); }
+  .status.ok { color:var(--ok); } .status.warn { color:var(--warn); }
+  .fine { color:var(--muted); font-size:12px; margin-top:16px; }
+  .fine a { color:var(--muted); }
+  #swapid { font-size:12px; color:var(--muted); word-break:break-all; margin-top:6px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>qstate swap</h1>
+  <p class="sub">Swap between your Ledger accounts across Bitcoin, Ethereum, Solana and EVM networks. You approve a plain transfer on your Ledger; no contract approvals.</p>
+
+  <div class="card">
+    <div class="row"><label for="from">From</label><select id="from"></select></div>
+    <div class="row"><label for="amount">Amount</label><input id="amount" inputmode="decimal" placeholder="0.0" autocomplete="off"></div>
+    <button class="flip" id="flip" title="Swap direction" aria-label="Swap direction">&#8645;</button>
+    <div class="row"><label for="to">To</label><select id="to"></select></div>
+  </div>
+
+  <div class="card" id="quote" hidden>
+    <dl>
+      <dt>You send</dt><dd id="q-send"></dd>
+      <dt>You receive</dt><dd id="q-receive"></dd>
+      <dt>Tensorust fee</dt><dd id="q-fee"></dd>
+      <dt>Network costs</dt><dd id="q-net"></dd>
+      <dt>Route</dt><dd>Relay deposit address</dd>
+    </dl>
+  </div>
+
+  <button class="go" id="swap" disabled>Swap</button>
+  <div class="status" id="status">Loading your Ledger accounts...</div>
+  <div id="swapid"></div>
+
+  <p class="fine">Fee: Tensorust LLC charges 0.85% of each swap. It is already included in the amount you receive and is shown above before you sign.
+  The rate floats until your deposit arrives. Neither Tensorust nor Ledger holds your funds: you send to a single-use Relay deposit address, Relay's solver delivers to your selected account, and a deposit that cannot be filled is refunded to the account you sent from. Addresses are screened against the OFAC SDN list.
+  <a href="https://qstate.tensorust.com/#swap" target="_blank" rel="noopener">qstate swap</a> · <a href="https://github.com/Mattbusel/qstate-ledger" target="_blank" rel="noopener">source</a> · <a href="/terms.html" target="_blank" rel="noopener">terms</a> · support: mattbusel@tensorust.com</p>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

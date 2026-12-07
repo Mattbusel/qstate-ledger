@@ -1,0 +1,6 @@
+# Plus Ledger's Exchange client, installed from a clone of LedgerHQ/app-exchange (see .github/workflows/speculos.yml):
+#   git clone --depth 1 https://github.com/LedgerHQ/app-exchange.git && SETUPTOOLS_SCM_PRETEND_VERSION=0.0.0 pip install app-exchange/client
+ragger[speculos]>=1.40
+ledger_app_clients.ethereum>=0.6.0
+cryptography
+pytest

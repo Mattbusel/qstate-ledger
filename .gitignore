@@ -1,0 +1,11 @@
+node_modules/
+.vercel/
+public/app.js
+public/app.js.map
+.env*
+__pycache__/
+*.pyc
+bin/
+speculos/snapshots*/
+public/dev-sim.js
+public/dev.html

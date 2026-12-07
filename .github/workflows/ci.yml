@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Unit tests and Wallet API simulator tests
+        run: npm test
+      - name: Build the Live App bundle and manifest
+        run: npm run build
+      - name: Validate the Live App manifest against Ledger's catalog schema
+        run: |
+          curl -fsSL https://live-app-catalog.ledger.com/schema.json -o /tmp/schema.json
+          npx --yes -p ajv-cli@5 -p ajv-formats@2 ajv validate --spec=draft7 --strict=false -c ajv-formats -s /tmp/schema.json -d public/manifest.json

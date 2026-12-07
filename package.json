@@ -1,0 +1,27 @@
+{
+  "name": "qstate-ledger",
+  "version": "0.1.0",
+  "private": true,
+  "description": "qstate swap inside Ledger Wallet: a native Swap provider API and a Discover Live App, non-custodial, backed by the qstate swap rail.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "build": "node scripts/manifest.mjs && esbuild liveapp/entry.js --bundle --format=iife --target=es2020 --minify --outfile=public/app.js --define:process.env.NODE_ENV='\"production\"' --define:global=globalThis --inject:liveapp/shims.js",
+    "test": "node --test test/*.test.js",
+    "payload": "node scripts/make-payload.mjs",
+    "dev:sim": "esbuild liveapp/dev-sim.js --bundle --format=iife --target=es2020 --outfile=public/dev-sim.js --define:process.env.NODE_ENV='\"development\"' --define:global=globalThis --inject:liveapp/shims.js && node -e \"require('fs').writeFileSync('public/dev.html', require('fs').readFileSync('public/index.html','utf8').replace('/app.js','/dev-sim.js'))\""
+  },
+  "dependencies": {
+    "@ledgerhq/wallet-api-client": "1.19.0",
+    "bignumber.js": "^9.1.2"
+  },
+  "devDependencies": {
+    "@ledgerhq/wallet-api-core": "2.5.0",
+    "@ledgerhq/wallet-api-simulator": "2.4.4",
+    "buffer": "^6.0.3",
+    "esbuild": "^0.25.0"
+  }
+}
