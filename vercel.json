@@ -3,17 +3,63 @@
   "buildCommand": "npm run build",
   "outputDirectory": "public",
   "functions": {
-    "api/router.js": { "maxDuration": 30, "includeFiles": "lib/**" }
+    "api/router.js": {
+      "maxDuration": 30,
+      "includeFiles": "lib/**"
+    }
   },
   "rewrites": [
-    { "source": "/v1/:path*", "destination": "/api/router?__path=/v1/:path*" },
-    { "source": "/test/v1/:path*", "destination": "/api/router?__path=/test/v1/:path*" },
-    { "source": "/app/:path*", "destination": "/api/router?__path=/app/:path*" },
-    { "source": "/health", "destination": "/api/router?__path=/health" },
-    { "source": "/.well-known/ledger-swap-keys", "destination": "/api/router?__path=/.well-known/ledger-swap-keys" }
+    {
+      "source": "/api/exchange/v1",
+      "destination": "/api/router?__path=/exchange/v1"
+    },
+    {
+      "source": "/api/exchange/v1/:path*",
+      "destination": "/api/router?__path=/exchange/v1/:path*"
+    },
+    {
+      "source": "/v1/:path*",
+      "destination": "/api/router?__path=/v1/:path*"
+    },
+    {
+      "source": "/test/v1/:path*",
+      "destination": "/api/router?__path=/test/v1/:path*"
+    },
+    {
+      "source": "/app/:path*",
+      "destination": "/api/router?__path=/app/:path*"
+    },
+    {
+      "source": "/health",
+      "destination": "/api/router?__path=/health"
+    },
+    {
+      "source": "/.well-known/ledger-swap-keys",
+      "destination": "/api/router?__path=/.well-known/ledger-swap-keys"
+    },
+    {
+      "source": "/order/:id",
+      "destination": "/order.html"
+    }
   ],
   "headers": [
-    { "source": "/(.*)", "headers": [ { "key": "X-Content-Type-Options", "value": "nosniff" } ] },
-    { "source": "/manifest.json", "headers": [ { "key": "Access-Control-Allow-Origin", "value": "*" } ] }
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.json",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    }
   ]
 }

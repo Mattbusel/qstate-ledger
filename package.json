@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@ledgerhq/wallet-api-client": "1.19.0",
+    "@neondatabase/serverless": "^1.2.2",
     "bignumber.js": "^9.1.2"
   },
   "devDependencies": {
