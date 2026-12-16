@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://exchange.tensorust.com/sitemap.xml
